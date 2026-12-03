@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0b1220"><title>تدريب تهجئة كلمات OET</title>
+<style>
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+body{margin:0;background:#0b1220;color:#e8eefc;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,Arial,sans-serif;min-height:100vh;padding:env(safe-area-inset-top) 14px 24px}
+.wrap{max-width:520px;margin:0 auto}
+h1{font-size:20px;margin:16px 0 4px;text-align:center}
+.sub{text-align:center;color:#9fb0d3;font-size:13px;margin-bottom:12px}
+.tabs{display:flex;gap:8px;margin-bottom:12px}
+.tabs button{flex:1;padding:10px;border-radius:10px;border:1px solid #26365c;background:#121c33;color:#cfdcf7;font-size:15px}
+.tabs button.on{background:#2f6df6;border-color:#2f6df6;color:#fff}
+.card{background:#121c33;border:1px solid #26365c;border-radius:16px;padding:16px;margin-bottom:12px}
+.stats{display:flex;justify-content:space-around;font-size:14px;color:#9fb0d3;margin-bottom:12px}
+.stats b{display:block;font-size:20px;color:#fff;text-align:center}
+.big{display:flex;gap:10px;justify-content:center;margin:6px 0 14px}
+.big button{flex:1;padding:16px 8px;font-size:17px;border-radius:14px;border:0;background:#2f6df6;color:#fff}
+.big button.alt{background:#1d2b4d}
+.hint{text-align:center;font-size:22px;letter-spacing:3px;color:#8fb2ff;min-height:30px;direction:ltr;margin-bottom:10px}
+input[type=text]{width:100%;padding:16px;font-size:22px;border-radius:12px;border:2px solid #26365c;background:#0b1220;color:#fff;text-align:center;direction:ltr}
+input[type=text]:focus{outline:none;border-color:#2f6df6}
+.row{display:flex;gap:8px;margin-top:10px}
+.row button{flex:1;padding:14px;border-radius:12px;border:0;font-size:16px;background:#1d2b4d;color:#fff}
+.row button.ok{background:#1f9d57}
+.msg{margin-top:12px;padding:12px;border-radius:12px;text-align:center;font-size:17px;display:none}
+.msg.good{display:block;background:#12392a;color:#7ff0b1}
+.msg.bad{display:block;background:#3a1620;color:#ffb1bd}
+.msg .w{direction:ltr;font-size:22px;font-weight:700;display:block;margin-top:4px}
+.opt{display:flex;align-items:center;gap:8px;font-size:15px;margin:6px 0}
+.opt select,.opt input[type=number]{background:#0b1220;color:#fff;border:1px solid #26365c;border-radius:8px;padding:6px}
+input.s{width:100%;padding:12px;border-radius:10px;border:1px solid #26365c;background:#0b1220;color:#fff;font-size:16px;margin-bottom:10px}
+.list{max-height:60vh;overflow:auto}
+.li{display:flex;justify-content:space-between;align-items:center;padding:10px 4px;border-bottom:1px solid #1d2b4d;direction:ltr;font-size:17px}
+.li button{background:#1d2b4d;border:0;color:#fff;border-radius:8px;padding:6px 12px;font-size:16px}
+.hide{display:none}
+.small{font-size:13px;color:#9fb0d3;text-align:center;margin-top:8px}
+.link{background:none;border:0;color:#8fb2ff;font-size:14px;text-decoration:underline;padding:8px}
+</style></head><body><div class="wrap">
+<h1>تدريب تهجئة كلمات OET</h1>
+<div class="sub">كلمات من امتحانات OET السابقة (Listening Part A)، <span id="cnt"></span> كلمة</div>
+<div class="tabs"><button id="t1" class="on">تدريب</button><button id="t2">الكلمات</button><button id="t3">إعدادات</button></div>
+
+<div id="p1">
+<div class="stats"><div><b id="sc">0</b>صح</div><div><b id="wr">0</b>غلط</div><div><b id="st">0</b>تتابع</div><div><b id="left">0</b>متبقي</div></div>
+<div class="card">
+<div class="big"><button id="play">🔊 اسمع الكلمة</button><button id="slow" class="alt">🐢 ببطء</button></div>
+<div class="hint" id="hint"></div>
+<input type="text" id="ans" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" placeholder="اكتب الكلمة هنا" enterkeyhint="done">
+<div class="row"><button id="check" class="ok">تحقق ✓</button><button id="hbtn">تلميح 💡</button><button id="skip">تخطي</button></div>
+<div id="msg" class="msg"></div>
+<div class="row hide" id="nextrow"><button id="next" class="ok">التالي ←</button></div>
+</div>
+<div class="small" id="vtxt"></div>
+</div>
+
+<div id="p2" class="hide"><div class="card">
+<input class="s" id="q" placeholder="ابحث..." dir="ltr">
+<div class="list" id="list"></div>
+<div class="small">اضغط 🔊 لسماع الكلمة</div></div></div>
+
+<div id="p3" class="hide"><div class="card">
+<div class="opt"><label>الترتيب:</label><select id="order"><option value="rand">عشوائي</option><option value="seq">بالترتيب</option><option value="wrong">الكلمات اللي غلطت فيها فقط</option></select></div>
+<div class="opt"><label>عرض الكلمة مكتوبة مع الصوت:</label><input type="checkbox" id="showw"></div>
+<div class="opt"><label>تجاهل الحروف الكبيرة والصغيرة:</label><input type="checkbox" id="ic" checked></div>
+<div class="opt"><label>صوت الكلمة:</label><select id="voice"></select></div>
+<div class="small" id="vnote"></div><div class="opt"><button class="link" id="reset">مسح التقدم</button></div>
+<div class="small">التقدم محفوظ على جهازك فقط.</div>
+</div></div>
+</div>
+<script>
+const WORDS=["Brain scan", "Multiple organ failure", "Swelling up", "Numbness", "Burning sensation", "Overactive hypothalamus", "Compression bandage", "Palpitations", "Cellulitis", "Heavy lifting", "Eczema", "Intravenous antibiotics", "Wrists", "Cholesterol", "Induced coma", "IV fluid", "Leg muscles", "Weight", "Losing stoma", "Dry", "Blisters", "Asthma", "Flaky", "Gluten", "Beer", "Typically", "Throat infection", "Hydrated", "Fractures", "Cheese", "Antihistamines", "Flight attendant", "Depression", "Emotional", "Yoga", "Fish oil", "Nausea", "Zinc", "Acute inflammation", "Exhausted", "Strong smells", "Abdominal pain", "Hernia", "Lithium", "Oxygen therapy", "Sepsis", "Nasal spray", "Ventilator", "Massage", "Colostomy", "Fevers", "Peritonitis", "Humidity", "Constipation", "Pregnancy", "Breathless", "Breathlessness", "Atrial fibrillation", "Liquid", "Permanent", "Physiotherapy", "Metabolism", "Dietary", "Beta blockers", "Breech", "Cauterization", "Breastfeed", "Cardiologist", "Anterior nasal packing", "Agoraphobia", "Panic attacks", "Tooth extraction", "Affection", "Irritable", "Oily fish", "Cortisone cream", "Scrubbing", "Shower gel", "Calamine lotion", "Feet sole", "Multiple sclerosis", "Enlarged prostate", "Office", "Back", "Scalp", "Laparoscopy", "Condom", "Miscarriage", "Biopsy", "Adhesion", "Warming techniques", "Appendix", "Fallopian tubes", "Deep vein thrombosis", "Steroid injection", "Hay fever", "Chills", "Translator", "Bumps", "Elbow creases", "Infertility", "Pelvic inflammatory disease", "Compartment syndrome", "Knee", "Discharge", "Vitamin D", "Osteoarthritis", "Bruising", "Skin rashes", "Dermatitis", "Back ankle", "Omega", "Twinges", "Fatty meat", "Rotator cuff tear", "Fine hair", "Iron deficiency", "Gluten sensitivity", "Weight loss", "Respiratory infection", "Stripping technique", "Technician", "Physician", "Right thumb", "Fitful", "Lung biopsy", "Ointment", "Pain", "Debilitating", "Weight gain", "Electric therapy", "Acid reflux", "Graphic designer", "Meniere's disease", "Skinny", "Cod liver oil", "Tinnitus", "Rubbery", "Gripping", "Mouth ulcer", "School manager", "Dietician", "Radical hysterectomy", "Vision", "Keyboard", "Brace", "Water pills", "Stiffness", "Hips", "Tendon", "Repetitive strain injury", "Chest x-ray", "Soft", "Dry cough", "Squat position", "Anti-clockwise", "Patella", "Fuzzy", "Vomited", "Tape", "Ginger", "Torn ligament", "Cycling", "Collarbone", "Exercise straps", "Muscle weakness", "Hearing loss", "Bunion", "Left knee", "Hamstring", "Tour guide", "Stretching", "Patch", "Hydrocortisone injection", "Urgency", "Project manager", "Crackling", "Antacid", "Steroid", "Builder", "Rash", "Breast cancer", "Gum", "Neck", "Independence", "Intravenous injection", "Brace on", "Orange juice", "Equal weakness", "Dizzy", "Loneliness", "Speech impairment", "Limp", "Unsociable", "Wrist", "Relieved", "Ginseng", "Soothing ointment", "Grinding", "Gliding", "Ladder", "Right rotator cuff", "Anti-inflammatories", "Twitches", "Eyesight", "Bloating", "Resistance band", "Lawyer", "Co-codamol", "Analgesia", "Shin bone", "Rheumatoid arthritis", "Invasive", "Cartilage", "Rugby", "Gardener", "Leg brace", "Hip", "Independent", "Shoulder", "Aqueous gel", "Splitting", "My period", "Ultrasound", "Concentration", "Warm compress", "Exhaustion", "Hungry", "Blinking", "Stomach ulcer", "Preventive medicine", "Antibiotic", "Stem cell", "Journalist", "Mint tea", "Computer programmer", "Occasional pain", "Acne", "Colonoscopy", "Confidentiality", "Barium enema", "Understand", "Arnica", "Stress", "Period", "Counsellor", "Administrator", "Astigmatism", "Site", "X-ray", "Vitamin B12", "High-impact exercises", "Crutches", "Arthritis", "Physical activity", "Temporary blindness", "Graded exercise therapy", "Deafness", "Calves", "Cut up food", "C-reactive protein", "Biotin", "Back of his hand", "Transplant", "Pressure", "Genetic", "Juvenile RA", "Celiac", "Hockey", "Less energy", "Taiwan", "Faint", "Sweating", "Underactive thyroid", "Contagious", "Antiseptic shampoo", "Irritated skin", "Dengue fever", "Nasal polyp", "Metallic taste", "Caffeine", "Cystoscopy", "High blood pressure", "Itching", "IBS", "Dark red urine", "Big toe", "Tai chi", "Japan", "Vomiting blood", "Malarone tablets", "Stabbing pain", "Shellfish", "Acupuncture", "Coconut oil", "Headache", "Angina", "Emphysema", "Muscular dystrophy", "Ibuprofen", "Chubby", "Deodorant", "Chin", "Systemic lupus", "Lifting", "Wax", "Dress making", "Beeswax", "Eye patch", "High impact", "Withdrawn", "Twisting", "Excruciating", "Swollen thumb", "Swimming", "Thigh", "Stoma", "Swollen tongue", "Femur", "Handwriting", "Pneumonia", "Stand up", "Retinal tear", "Vertical line", "Uric acid", "Balance", "Judge distance", "Osteoporosis", "Vitamin A", "Itchy", "Sciatica", "Stingy", "Programmer", "Sizes", "Red meat", "Ankle sprain", "Market researcher", "Perfumes", "Distorted", "Pink eye", "Knife", "Gastritis", "Finger freeze", "Shivering", "Frontal lobe", "Gastric bypass", "Swelling", "Bending over", "Bereavement", "Gallstones", "Bouts of nausea", "Flash film", "Autoimmune", "Crowded places", "Wasp sting", "Duodenal tear", "Bilirubin", "Needless", "Jaundice", "Fine", "Insomnia", "Halves", "Flash", "CBT", "Cognitive behavioural therapy", "Clothes", "Social gathering", "Cold compress", "Spots", "Financial difficulties", "Superior aspects", "Technique", "Toys", "VNS therapy", "Vocabulary", "Fidgety", "Back pain", "Dark", "Texture", "Ice packs", "Swallowing", "Leukaemia", "Owner", "Anti-depressant", "Elbow", "Punctured lung", "Smoke inhalation", "Bleeding socks", "Agitated", "Cystitis", "Fatigue", "Bump his head", "Blood drops", "Memory lapse", "Surveyor", "Tonic-clonic seizures", "Infertile", "Partial seizures", "Night sweats", "Paracetamol", "Glandular fever", "Lupus", "Pulmonary embolism", "Sailing", "Joint pain", "Kicking", "Vagus nerve stimulation therapy", "Cortisone", "Bumping", "Trembling", "Many strokes", "Freeze", "Dribbling", "Convulsion", "Life-threatening", "Finance", "Abdominal rigidity", "Salads", "Isolated", "Chief", "IV fluids", "Firefighter", "Heartburn", "Abdominal hernia", "Both buttocks", "Psoriasis", "Anxiety", "Tired", "Put in machine", "Weightlifter", "Hot shower", "Allergy test", "Dementia", "Sinusitis", "Training", "Loss of hearing", "Sinus infection", "Soccer", "Rotator cuff", "Alcohol", "Tetanus", "Fibromyalgia", "Anti spasmodic", "Anti-inflammatory", "Disc prolapse", "Cracked", "Uterine cancer", "Financial advisor", "Uterine balloon", "Gastric flu", "Light bleeding", "Rheumatic", "Corticosteroid injection", "Ethanol", "Golf", "Carbohydrates", "Complete partial seizure", "Catheterization", "Blood clots", "Menstrual cycle", "Pancreatitis", "Frontal lobe seizures", "Suprapubic", "Antifungal", "Hospitalization", "Prevention", "Urinary retention", "Spasms", "Starting family", "Opioid allergy", "Sphincter", "Pins and needles", "Botox", "Chef", "Find out", "Perfumed lotion", "Factory cleaner", "Problems", "Vertigo", "Superior aspect", "Sensitivity to light", "Viral infection", "Antihistamine tablets", "Surgery", "Pelvic", "Adhesions", "Tomatoes", "Cracking", "Choking", "Soft nails", "Soap", "Anaesthesia", "Immune system", "Autoimmune disease", "Back of the head", "Counselling", "Colouring", "Baclofen", "Hand cream", "Saline drip", "Swollen fingers", "Celiac disease", "Toes", "Graded exercise program", "Glands", "Businessman", "Cloudy eye", "Retired", "Fainting", "Stroke", "Bleeding", "Recruitment consultant", "Financial", "Reflux", "Nutrition support", "Getting down", "Down syndrome", "Popping", "Good driver", "Little finger", "Confidence", "Antisocial", "Self-conscious", "Vibrating machine", "Carpenter", "Lethargic", "Restricted diet", "Dread", "B12 deficiency", "Temperature", "Cousin", "Gout", "Hives", "Pruritus", "Liposuction", "Spot", "Stretching exercise", "Chickenpox", "Scarring", "Cholecystitis", "Glaucoma", "Sales manager", "Burning", "Ventilation", "Clicking", "Chess", "Drill", "Mood swing", "Constant pain", "Meningitis", "Antihistamine", "Menopause", "Thyroid", "Growing pain", "Hypothyroidism", "Three miscarriages", "Flat mattress", "New mouse", "Coma", "Golf ball", "Jewellery maker", "Right collarbone", "Mechanic", "Humidifier", "Restless legs syndrome", "Dull ache", "Carpal tunnel syndrome", "Scar", "Aspiration", "Aggressive", "Stomach pain", "Sleep apnoea", "Lack of energy", "Tingling", "Blood test", "Wisdom tooth extraction", "Neurologist", "Fullness in ear", "Stumbling", "Groggy", "Urgent", "Diabetes", "Metallic", "Cramps", "Repetitive nerve stimulation", "Itchy leg", "Ventricular fibrillation", "Prostate cancer", "Ventricle", "Vomiting", "Oats", "Protein", "Drooping eyelids", "Kidney stones", "Steroid tablets", "Plenty of fluids", "Verapamil", "Slurred speech", "Chest infection", "Posterior", "Flu vaccine", "Ventricular", "Wheezing", "Chewing", "Pleurisy", "Thymus gland", "Tennis ball", "Bad motion", "Double vision", "Heart murmur", "Perfume", "Sticky", "Iron deficiency anaemia", "Therapy", "Pacemaker", "Environmental engineering", "Heat pads", "Nightmares", "Lower back", "Strangulated", "Jabbing", "Engineering", "Lying flat position", "Proton pump inhibitor", "Dyspepsia", "Concussion", "Discolouration", "Heparin infusion", "Driving instructor"];
+const $=id=>document.getElementById(id);
+const S=JSON.parse(localStorage.getItem('oetsp')||'{}');
+S.ok=S.ok||0;S.bad=S.bad||0;S.streak=S.streak||0;S.wrong=S.wrong||{};S.order=S.order||'rand';S.showw=!!S.showw;S.ic=S.ic!==false;S.voice=S.voice||'';
+const save=()=>localStorage.setItem('oetsp',JSON.stringify(S));
+$('cnt').textContent=WORDS.length;
+let queue=[],cur=null,done=false,hints=0,voices=[];
+const norm=s=>{s=s.trim().replace(/\s+/g,' ').replace(/[\u2019\u2018]/g,"'");return S.ic?s.toLowerCase():s};
+function pickVoice(){voices=(speechSynthesis.getVoices()||[]).filter(v=>/^en/i.test(v.lang));const sel=$('voice');sel.innerHTML='';
+ const rk=v=>/en[-_]AU/i.test(v.lang)?0:/en[-_]GB/i.test(v.lang)?1:2;voices.sort((a,b)=>rk(a)-rk(b));
+ voices.forEach((v,i)=>{const o=document.createElement('option');o.value=v.name;o.textContent=v.name+' ('+v.lang+')';sel.appendChild(o)});
+ if(S.voice&&voices.some(v=>v.name===S.voice))sel.value=S.voice;const au=voices.some(v=>/en[-_]AU/i.test(v.lang));$('vnote').textContent=au?'':'جهازك مفيهوش صوت أسترالي، بيستخدم أقرب صوت إنجليزي. ممكن تنزّل صوت English (Australia) من إعدادات الموبايل (Accessibility > Spoken Content على الآيفون، أو Text-to-speech على الأندرويد).';}
+if('speechSynthesis' in window){pickVoice();speechSynthesis.onvoiceschanged=pickVoice}else{$('vtxt').textContent='المتصفح ده مفيهوش نطق الكلمات.'}
+function speak(t,rate){if(!('speechSynthesis' in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-AU';const v=voices.find(v=>v.name===($('voice').value||S.voice));if(v){u.voice=v;u.lang=v.lang}u.rate=rate||0.9;speechSynthesis.speak(u)}
+function build(){let a=WORDS.map((w,i)=>i);if(S.order==='wrong'){a=a.filter(i=>S.wrong[WORDS[i]]);if(!a.length){a=WORDS.map((w,i)=>i)}}
+ if(S.order!=='seq'){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}}queue=a}
+function nextWord(){if(!queue.length)build();cur=WORDS[queue.shift()];done=false;hints=0;$('ans').value='';$('ans').disabled=false;$('msg').className='msg';$('nextrow').classList.add('hide');
+ $('hint').textContent='';$('left').textContent=queue.length;
+ $('vtxt').textContent=S.showw?cur:'';
+ const lens=cur.split(' ').map(w=>w.length);$('hint').textContent=lens.map(n=>'_ '.repeat(n).trim()).join('   ');
+ setTimeout(()=>{speak(cur);$('ans').focus()},150)}
+function finish(ok,reveal){if(done)return;done=true;$('ans').disabled=true;const m=$('msg');
+ if(ok){m.className='msg good';m.innerHTML='ممتاز! ✅<span class="w">'+cur+'</span>';S.ok++;S.streak++;if(S.wrong[cur]){S.wrong[cur]--;if(S.wrong[cur]<=0)delete S.wrong[cur]}}
+ else{m.className='msg bad';m.innerHTML=(reveal?'الكلمة:':'غلط ❌ الصح:')+'<span class="w">'+cur+'</span>';S.bad++;S.streak=0;S.wrong[cur]=(S.wrong[cur]||0)+1}
+ save();upd();$('nextrow').classList.remove('hide');$('next').focus()}
+function upd(){$('sc').textContent=S.ok;$('wr').textContent=S.bad;$('st').textContent=S.streak}
+function check(){if(done||!cur)return;const v=$('ans').value;if(!v.trim()){$('ans').focus();return}finish(norm(v)===norm(cur))}
+$('check').onclick=check;$('ans').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();done?nextWord():check()}});
+$('next').onclick=nextWord;$('skip').onclick=()=>{if(!done)finish(false,true)};
+$('play').onclick=()=>speak(cur,0.9);$('slow').onclick=()=>speak(cur,0.5);
+$('hbtn').onclick=()=>{if(done)return;hints++;const first=cur.slice(0,hints);$('hint').textContent=first+' '+cur.slice(hints).replace(/[^ ]/g,'_').split('').join(' ')};
+function tab(n){['1','2','3'].forEach(i=>{$('p'+i).classList.toggle('hide',i!=n);$('t'+i).classList.toggle('on',i==n)});if(n==2)renderList()}
+$('t1').onclick=()=>tab(1);$('t2').onclick=()=>tab(2);$('t3').onclick=()=>tab(3);
+function renderList(){const q=$('q').value.trim().toLowerCase();const el=$('list');el.innerHTML='';
+ WORDS.filter(w=>!q||w.toLowerCase().includes(q)).forEach(w=>{const d=document.createElement('div');d.className='li';const s=document.createElement('span');s.textContent=w;const b=document.createElement('button');b.textContent='🔊';b.onclick=()=>speak(w);d.append(s,b);el.appendChild(d)})}
+$('q').oninput=renderList;
+$('order').value=S.order;$('order').onchange=e=>{S.order=e.target.value;save();build()};
+$('showw').checked=S.showw;$('showw').onchange=e=>{S.showw=e.target.checked;save();if(cur)$('vtxt').textContent=S.showw?cur:''};
+$('ic').checked=S.ic;$('ic').onchange=e=>{S.ic=e.target.checked;save()};
+$('voice').onchange=e=>{S.voice=e.target.value;save()};
+$('reset').onclick=()=>{if(confirm('تمسح التقدم؟')){S.ok=0;S.bad=0;S.streak=0;S.wrong={};save();upd()}};
+upd();build();nextWord();
+</script></body></html>
